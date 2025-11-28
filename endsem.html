@@ -1,0 +1,43 @@
+export default function DepartmentPage({ dept }) {
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>{dept.name}</h1>
+      <p>{dept.description}</p>
+
+      <h2>Faculty Members</h2>
+      <ul>
+        {dept.faculty.map((member, index) => (
+          <li key={index}>{member}</li>
+        ))}
+      </ul>
+
+      <h2>Contact Information</h2>
+      <p>Email: {dept.email}</p>
+      <p>Phone: {dept.phone}</p>
+    </div>
+  );
+}
+
+// Static Site Generation
+export async function getStaticProps() {
+  // Sample static data (can be replaced with API or file)
+  const dept = {
+    name: "Computer Science & Engineering",
+    description:
+      "The CSE department at KL University offers world-class education, research facilities, and experienced faculty.",
+    faculty: [
+      "Dr. A. Ramesh (HOD)",
+      "Prof. S. Lakshmi",
+      "Prof. M. Kiran",
+      "Prof. T. Prasad"
+    ],
+    email: "cse@klu.edu.in",
+    phone: "+91-9876543210",
+  };
+
+  return {
+    props: {
+      dept,
+    },
+  };
+}
